@@ -1,0 +1,82 @@
+/* 
+ * Add your own CSS code for the WYSIWYG editor 
+ */
+.shape-circle {
+	border-radius: 50%;
+	height: fit-content;
+}
+
+.text-highlight {}
+
+.column-left {
+	text-align: left;
+}
+
+.flex {
+	--gap: 3%;
+	--justify-content: space-between;
+	--align-items: start;
+	--min-width: 175px;
+	/* cms only --> */
+	outline-color: #207ab7;
+	outline-offset: 18px;
+	outline-style: dotted;
+	outline-width: 1px;
+	/* <-- cms only */
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: var(--gap);
+	justify-content: var(--justify-content, space-between);
+	align-items: var(--align-items, start);
+
+	@media (min-width: 1024px) {
+		flex-flow: row wrap;
+		column-gap: var(--gap);
+		justify-content: space-between;
+	}
+
+	.flex-item.one-third {
+		width: calc(33% - var(--gap));
+		min-width: var(--min-width, 175px);
+	}
+
+	.flex-item.two-thirds {
+		width: calc(66% - var(--gap));
+		min-width: var(--min-width, 175px);
+	}
+
+	.flex-item.full-width {
+		width: 100%;
+		min-width: var(--min-width, 175px);
+	}
+
+	.flex-item.align-start {
+		align-self: flex-start;
+	}
+
+	.flex-item.align-center {
+		align-self: center;
+	}
+
+	.flex-item.align-end {
+		align-self: flex-end;
+	}
+}
+
+.flex-item {
+	/* cms only --> */
+	outline-color: #a0b720;
+	outline-offset: 4px;
+	outline-style: dotted;
+	outline-width: 1px;
+	/* <-- cms only */
+}
+
+img-slides {
+	outline: 1px dotted grey;
+	img {
+		object-fit: cover;
+		height: 150px;
+	}
+}

@@ -1,0 +1,16 @@
+{
+	"plugins": "template advlist autolink autosave codesample link image lists hr pagebreak searchreplace media table paste autoresize emoticons textpattern toc",
+	"toolbar2": "template styleselect formatselect codesample searchreplace hr readmore undo redo restoredraft removeformat sourcecode",
+	"templates": [
+		{
+			"title": "Image Slideshow",
+			"description": "A slideshow that automatically changes through the given images",
+			"content": "<img-slides data-controls='play,pause,left,right' data-transtime='4' data-bullets='true'><img src='https://images.unsplash.com/photo-1532630571098-79a3d222b00d?q=80&w=1272&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'><img src=''><img src='https://images.unsplash.com/photo-1532630571098-79a3d222b00d?q=80&w=1272&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'></img-slides>"
+		},
+		{
+			"title": "Details disclosure element",
+			"description": "The details HTML element creates a disclosure widget in which information is visible only when the widget is toggled into an 'open' state. A summary or label must be provided using the summary element.",
+			"content": "<details><summary>Summary of the details</summary>Something small enough to escape casual notice.</details>"
+		}
+	]
+}
