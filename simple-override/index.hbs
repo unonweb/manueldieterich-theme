@@ -1,0 +1,120 @@
+{{> head}}
+{{> navbar}}
+<main class="template-home">
+	<div class="hero {{#checkIf @config.custom.uploadHero '&&' @renderer.isFirstPage}}{{else}}hero--noimage{{/checkIf}}">
+		{{#if @config.custom.textHero}}
+		<header class="hero__content {{#checkIf @config.custom.alignHero '==' "center" }}hero__content--centered{{/checkIf}}">
+			<div class="wrapper">
+				{{{@config.custom.textHero}}}
+			</div>
+		</header>
+		{{/if}}
+		{{#if @renderer.isFirstPage}}
+		{{#if @config.custom.uploadHero}}
+		<figure class="hero__image">
+			<div class="hero__image-wrapper">
+				<img
+					src="{{@config.custom.uploadHero}}"
+					{{#if @config.site.responsiveImages}}
+					{{responsiveImageAttributes @config.custom.uploadHero}}
+					{{/if}}
+					{{ lazyload "eager" }}
+					{{imageDimensions @config.custom.uploadHero}}
+					alt="{{@config.custom.uploadHeroAlt}}">
+			</div>
+
+			{{#if @config.custom.uploadHeroCaption}}
+			<figcaption>
+				{{@config.custom.uploadHeroCaption}}
+			</figcaption>
+			{{/if}}
+		</figure>
+		{{/if}}
+		{{/if}}
+	</div>
+	<div class="wrapper feed">
+		{{!-- loop over posts --}}
+		{{!-- "&orderby=modifiedAt&ordering=asc" --}}
+		{{#getPostsByTags "allowed=published&excluded_status=hidden&count=-1&tag_as=slug&tags=blog"}}
+			<article id="{{id}}" style="content-visibility: auto;" class="feed__item {{#checkIf @config.custom.alignFeed '==' "center" }}feed__item--centered{{/checkIf}}">
+				{{!-- featured image --}}
+				{{#if @config.custom.feedFeaturedImage}}
+				{{#featuredImage}}
+				{{#if url}}
+				<figure class="feed__image">
+					<img
+						src="{{url}}"
+						{{#if @config.site.responsiveImages}}
+						{{responsiveImageAttributes 'featuredImage' srcset.feed sizes.feed}}
+						{{/if}}
+						{{ lazyload "lazy" }}
+						height="{{height}}"
+						width="{{width}}"
+						alt="{{alt}}">
+				</figure>
+				{{/if}}
+				{{/featuredImage}}
+				{{/if}}
+				{{!-- feed --}}
+				<div class="feed__content">
+					{{!-- blog post header --}}
+					<header>
+						{{!-- blog post date --}}
+						{{#if @config.custom.feedDate}}
+						<div class="feed__meta">
+							{{#checkIf @config.custom.feedDateType '==' "published" }}
+							<time datetime="{{date createdAt 'YYYY-MM-DDTHH:mm'}}" class="feed__date" style="view-transition-name: post-date-{{id}}; view-transition-class: post-date">
+								{{#checkIf @config.custom.formatDate '!=' 'custom'}}
+								{{date createdAt @config.custom.formatDate}}
+								{{else}}
+								{{date createdAt @config.custom.formatDateCustom}}
+								{{/checkIf}}
+							</time>
+							{{/checkIf}}
+							{{#checkIf @config.custom.feedDateType '==' "modified" }}
+							<time datetime="{{date modifiedAt 'YYYY-MM-DDTHH:mm'}}" class="feed__date" style="view-transition-name: post-date-{{id}}; view-transition-class: post-date">
+								{{#checkIf @config.custom.formatDate '!=' 'custom'}}
+								{{date modifiedAt @config.custom.formatDate}}
+								{{else}}
+								{{date modifiedAt @config.custom.formatDateCustom}}
+								{{/checkIf}}
+							</time>
+							{{/checkIf}}
+						</div>
+						{{/if}}
+						{{!-- blog post title --}}
+						<h2 class="feed__title" style="view-transition-name: post-title-{{id}}; view-transition-class: post-title">
+							<a href="{{url}}">
+								{{title}}
+							</a>
+						</h2>
+						{{#if this.postViewConfig.subtitle}}
+						<p class="feed__subtitle" style="view-transition-name: post-subtitle-{{id}}; view-transition-class: post-subtitle">{{this.postViewConfig.subtitle}}</p>
+						{{/if}}
+					</header>
+					{{!-- excerpt --}}
+					{{#if hasCustomExcerpt}}
+					{{{ excerpt }}}
+					{{else}}
+					<p>{{{ excerpt }}}</p>
+					{{/if}}
+					{{#if @config.custom.feedtReadMore}}
+					<a href="{{url}}" class="readmore feed__readmore">
+						{{ translate 'post.readMore' }}</a>
+					{{/if}}
+				</div>
+			</article>
+		{{/getPostsByTags}}
+	</div>
+	<nav aria-label="table of contents" class="toc">
+		<h1>Table of Contents</h1>
+		<ul>		
+			{{#getPostsByTags "allowed=published&count=-1&tag_as=slug&tags=blog"}}
+			<li>
+				<a class="toc-item" data-dest="66425cae174ee47cc71d1b4e" href="#{{id}}">{{title}}</a>
+			</li>
+			{{/getPostsByTags}}
+		</ul>
+	</nav>
+</main>
+{{> footer}}

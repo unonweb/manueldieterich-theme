@@ -1,0 +1,96 @@
+{{#if @pagination}}
+   <nav class="{{#is "index,tag,author"}}wrapper{{/is}} pagination {{@website.postsOrdering}}">
+		{{!-- order: desc --}}
+      {{#checkIf @website.postsOrdering '==' "desc"}}
+         {{!-- nextPage --}}
+         {{#if @pagination.nextPage}}
+            {{#checkIf @website.postsOrdering '==' "desc"}}
+               <div class="pagination__item">
+                  <a href="{{@pagination.nextPageUrl}}" class="btn btn--icon">
+                     <svg width="20" height="20" aria-hidden="true">
+                        <use xlink:href="{{@website.assetsUrl}}/svg/svg-map.svg#arrow-prev"/>
+                     </svg> 
+                     <span>Older</span>
+                  </a>
+               </div>
+            {{else}}
+               <div class="pagination__item">
+                  <a href="{{@pagination.nextPageUrl}}" class="btn btn--icon">
+                     <span>Newer</span> 
+                     <svg width="20" height="20" aria-hidden="true">
+                        <use xlink:href="{{@website.assetsUrl}}/svg/svg-map.svg#arrow-next"/>
+                     </svg> 
+                  </a>  
+               </div>
+            {{/checkIf}}
+         {{/if}}
+         {{!-- previousPage --}}
+         {{#if @pagination.previousPage}}
+            {{#checkIf @website.postsOrdering '==' "desc"}}
+               <div class="pagination__item">
+                  <a href="{{@pagination.previousPageUrl}}" class="btn btn--icon">
+                     <span>Newer</span> 
+                     <svg width="20" height="20" aria-hidden="true">
+                        <use xlink:href="{{@website.assetsUrl}}/svg/svg-map.svg#arrow-next"/>
+                     </svg>
+                  </a> 
+               </div>
+            {{else}}
+               <div class="pagination__item">
+                  <a href="{{@pagination.previousPageUrl}}" class="btn btn--icon">
+                        <svg width="20" height="20" aria-hidden="true">
+                        <use xlink:href="{{@website.assetsUrl}}/svg/svg-map.svg#arrow-prev"/>
+                     </svg>
+                     <span>Older</span>
+                  </a>
+               </div>
+            {{/checkIf}}
+         {{/if}}
+      {{else}}
+         {{!-- previousPage --}}
+         {{#if @pagination.previousPage}}
+            {{#checkIf @website.postsOrdering '==' "desc"}}
+               <div class="pagination__item">
+                  <a href="{{@pagination.previousPageUrl}}" class="btn btn--icon">
+                     <span>Newer</span> 
+                     <svg width="20" height="20" aria-hidden="true">
+                        <use xlink:href="{{@website.assetsUrl}}/svg/svg-map.svg#arrow-next"/>
+                     </svg>
+                  </a> 
+               </div>
+            {{else}}
+               <div class="pagination__item">
+                  <a href="{{@pagination.previousPageUrl}}" class="btn btn--icon">
+                     <svg width="20" height="20" aria-hidden="true">
+                        <use xlink:href="{{@website.assetsUrl}}/svg/svg-map.svg#arrow-prev"/>
+                     </svg> 
+                     <span>Older</span>
+                  </a>
+               </div>
+            {{/checkIf}}
+         {{/if}}
+         {{!-- nextPage --}}
+         {{#if @pagination.nextPage}}
+            {{#checkIf @website.postsOrdering '==' "desc"}}
+               <div class="pagination__item">
+                  <a href="{{@pagination.nextPageUrl}}" class="btn btn--icon">
+                     <svg width="20" height="20" aria-hidden="true">
+                        <use xlink:href="{{@website.assetsUrl}}/svg/svg-map.svg#arrow-prev"/>
+                     </svg>  
+                     <span>Older</span>
+                  </a>
+               </div>
+            {{else}}
+               <div class="pagination__item">
+                  <a href="{{@pagination.nextPageUrl}}" class="btn btn--icon">
+                     <span>Newer</span> 
+                     <svg width="20" height="20" aria-hidden="true">
+                        <use xlink:href="{{@website.assetsUrl}}/svg/svg-map.svg#arrow-next"/>
+                     </svg>
+                  </a> 
+               </div>
+            {{/checkIf}}
+         {{/if}}
+      {{/checkIf}}
+   </nav>
+{{/if}}

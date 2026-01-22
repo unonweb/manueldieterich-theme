@@ -1,0 +1,102 @@
+{
+	"customElementsMode": "advanced",
+	"customElements": [
+		{
+			"title": "🗨️ Messages",
+			"items": [
+				{
+					"title": "Info",
+					"selector": "p",
+					"classes": "msg msg--info"
+				},
+				{
+					"title": "Highlight",
+					"selector": "p",
+					"classes": "msg msg--highlight"
+				},
+				{
+					"title": "Success",
+					"selector": "p",
+					"classes": "msg msg--success"
+				},
+				{
+					"title": "Warning",
+					"selector": "p",
+					"classes": "msg msg--warning"
+				}
+			]
+		},
+		{
+			"title": "📦 Containers",
+			"items": [
+				{
+					"title": "Article",
+					"block": "article",
+					"wrapper": true,
+					"merge_siblings": true
+				},
+				{
+					"title": "Aside",
+					"block": "aside",
+					"wrapper": true,
+					"merge_siblings": true
+				},
+				{
+					"title": "Div",
+					"block": "div",
+					"wrapper": true,
+					"merge_siblings": true
+				},
+				{
+					"title": "Details",
+					"block": "details",
+					"wrapper": true,
+					"merge_siblings": true
+				},
+				{
+					"title": "Details - Summary",
+					"inline": "summary",
+					"wrapper": true,
+					"merge_siblings": true
+				},
+				{
+					"title": "Section",
+					"block": "section",
+					"wrapper": true,
+					"merge_siblings": true
+				},
+				{
+					"title": "Span",
+					"inline": "span",
+					"classes": "",
+					"merge_siblings": false
+				}
+			]
+		},
+		{
+			"title": "⌨️ Keyboard Key",
+			"inline": "kbd",
+			"wrapper": true,
+			"merge_siblings": false
+		},
+		{
+			"title": "✍ Highlight",
+			"inline": "mark",
+			"wrapper": true,
+			"merge_siblings": true
+		},
+		{
+			"title": "🇦 Drop cap",
+			"selector": "p",
+			"classes": "dropcap"
+		},
+		{
+			"title": "Superscript¹",
+			"selector": "sup"
+		},
+		{
+			"title": "Subscript₁",
+			"selector": "sub"
+		}
+	]
+}
