@@ -1,0 +1,17 @@
+# Ignore all files
+simple/*
+# Do not ignore directories
+!simple/assets/
+!simple/assets/css/
+simple/assets/css/*
+simple/assets/js
+simple/assets/dynamic
+simple/assets/svg
+simple/partials
+
+!simple/assets/css/editor.css
+!simple/tinymce.override.json
+!simple/tinymce.script.js
+!simple/theme-variables.js
+
+simple-override/_archive/
